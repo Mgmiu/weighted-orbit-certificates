@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[includeheadfoot,top=19mm,bottom=18mm,left=26mm,right=26mm,headheight=16pt,headsep=16pt,footskip=27pt]{geometry}
+\definecolor{ink}{HTML}{163751}
+\definecolor{accent}{HTML}{086B69}
+\definecolor{quiet}{HTML}{506577}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={Xiangpeng Zhu},pdftitle={Weighted Orbit Certificates for Fractional Triangle Decompositions of Balanced Tripartite Graphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{quiet}\sffamily\small Xiangpeng Zhu}
+\fancyhead[R]{\color{quiet}\sffamily\small Weighted orbit certificates}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize RESEARCH NOTE\enspace / \enspace WORKING DRAFT}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{firstpage}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.1ex plus -.6ex}{1.05ex}{\color{ink}\sffamily\Large\bfseries}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\emp}{\varnothing}
+\newcommand{\half}{\tfrac12}
+\newcommand{\tri}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt plus 0.5pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{firstpage}
+\vspace*{-19pt}
+{\noindent\color{accent}\sffamily\small\bfseries EXTREMAL GRAPH THEORY\par}
+\vspace{8pt}
+{\noindent\raggedright\color{ink}\sffamily\bfseries\fontsize{22}{25}\selectfont
+Weighted Orbit Certificates for Fractional\\
+Triangle Decompositions of Balanced\\
+Tripartite Graphs\par}
+\vspace{6pt}
+{\noindent\large Xiangpeng Zhu\par}
+\vspace{5pt}
+{\color{accent}\hrule height 0.9pt}
+\vspace{7pt}
+
+\noindent\textbf{Abstract.}
+Let \(G\) be a balanced tripartite graph with \(n\) vertices in each part and exactly \(d\) neighbours per vertex in each other part. We prove that \(d\ge 3n/4\) guarantees a fractional triangle decomposition if a common part-preserving automorphism group has at most two orbits on each part. Orbit sizes may differ both within and across parts. The threshold is sharp for every even \(n\). We derive a sufficient condition on triples of vertex orbits by averaging a dual edge weighting. A one-dimensional correction enforces nonnegativity, while variable local coefficients preserve the three marginal constraints. We also give two criteria for graphs with one transitive part and nonconstant degrees.
+
+\section{Introduction}
+Let \(V_1,V_2,V_3\) be the independent parts of a finite simple graph \(G\), each of size \(n\ge1\). A \emph{fractional triangle decomposition} is a function \(f\colon\tri(G)\to\R_{\ge0}\) on the triangles satisfying
+\[
+             \sum_{T\ni e} f(T)=1 \qquad(e\in E(G)).
+\]
+Each vertex must have the same number of neighbours in the other two parts, since summing the edge equations on either side counts the same triangle weight. We call this condition \emph{triangle-divisibility} and write \(d(v)\) for that common number. The graph is \emph{partite \(d\)-regular} if \(d(v)=d\) for every vertex.
+
+\begin{theorem}\label{thm:main}
+Suppose \(G\) is partite \(d\)-regular and a subgroup \(\Gamma\le\operatorname{Aut}(G)\) preserves each part setwise and has at most two vertex orbits in each part. If \(d\ge 3n/4\), then \(G\) admits a fractional triangle decomposition. For every even \(n\ge2\), the degree \(\lceil 3n/4\rceil-1\) does not suffice even with one orbit per part.
+\end{theorem}
+
+Barber et al.~\cite{B} connect general fractional decomposition thresholds to Latin square completion. In the unrestricted triangle-divisible setting, He and Cheng~\cite{H} give a dual proof at \(4n/5\), and Allsop et al.~\cite{A} obtain a bound below \(0.769n\). Our starting point is the triangle case of the cyclic quotient setting of~\cite{Z}. Theorem~\ref{thm:main} retains a symmetry assumption but requires neither a Cayley representation nor transitivity on edges. It leaves the general \(3n/4\) problem and the Daykin--H\"aggkvist conjecture outside its scope.
+
+\newpage
+\section{A certificate on triples of orbits}\label{sec:criterion}
+Fix a part-preserving group \(\Gamma\), with any number of orbits. Independently in each \(V_i\), choose a vertex orbit \(O_i\) with probability \(|O_i|/n\). Write \(\E_i\) for averaging over that coordinate alone and \(\E\) for the product average. A triple of chosen orbits is a \emph{cell}. Throughout, \(\{i,j,k\}=\{1,2,3\}\). Put
+\[
+           r_i=\frac{e(O_j,O_k)}{|O_j|\,|O_k|}.
+\]
+The subscript denotes the omitted part. The value of \(r_i\) is independent of \(O_i\). Every vertex in \(O_j\) has \(r_i|O_k|\) neighbours in \(O_k\), by transitivity on \(O_j\).
+
+\begin{theorem}[Weighted orbit certificate]\label{thm:cert}
+Suppose nonnegative real functions \(\lambda,L_1,L_2,L_3\) on the cells satisfy, pointwise for every \(i\),
+\begin{align}
+ \E_i\lambda=r_i,\qquad &\E_i L_i\le1, \label{eq:budget}\\
+ L_i&\le L_j+L_k,\label{eq:triangle}\\
+ \lambda&\le\sum_{\ell=1}^3 L_\ell(r_\ell-\half).\label{eq:cap}
+\end{align}
+Then \(G\) admits a fractional triangle decomposition.
+\end{theorem}
+
+\begin{proof}
+Let \(M\) be the edge-by-triangle incidence matrix. By Farkas' lemma, \(Mf=\mathbf1,\ f\ge0\) is feasible if every real edge weighting \(y\) with \(M^\top y\ge0\) has nonnegative total weight. Average \(y\) over \(\Gamma\). This preserves both the triangle inequalities on \(y\) and its total, so we may assume invariance.
+
+On the edges between \(O_j,O_k\), let \(b_i\) be the minimum weight and \(A_i\) the mean weight minus \(b_i\). Set both to zero for an empty pair. At any fixed vertex of \(O_j\), the sum of \(y(e)-b_i\) over its edges to \(O_k\) is \(|O_k|r_iA_i\). Indeed this sum is constant on \(O_j\) by invariance, and summing over \(O_j\) gives \(e(O_j,O_k)A_i\).
+
+Consider a cell with all pairs nonempty and put \(h=\max(0,-\sum_i b_i)\). For each \(i\), choose an edge of weight \(b_i\) between \(O_j,O_k\). Its endpoints have at least \(|O_i|(r_j+r_k-1)\) common neighbours in \(O_i\). For each such neighbour, the sum of the two incident excesses over the respective minima is at least \(h\), by the triangle constraint and nonnegativity of the excesses. Enlarging the two sums to all neighbours in \(O_i\) and dividing by \(|O_i|\) gives
+\[
+                    r_j A_j+r_k A_k\ge (r_j+r_k-1)h .
+\]
+Multiply by \(\alpha_i=(L_j+L_k-L_i)/2\ge0\) and sum over \(i\). Since \(\alpha_j+\alpha_k=L_i\), the result is \(\sum_i L_i r_i A_i\ge h\sum_i L_i(r_i-\half)\ge h\lambda\).
+Consequently \(\sum_i L_i r_i A_i+\lambda\sum_i b_i\ge0\). This last inequality also holds in an empty-pair cell, where \eqref{eq:budget} and nonnegativity force \(\lambda=0\).
+
+Average over all cells. Since \(r_i,A_i,b_i\) do not depend on \(O_i\) and \(r_i A_i\ge0\), \eqref{eq:budget} yields
+\[
+0\le\sum_i\E[L_i r_i A_i+\lambda b_i]
+ \le\sum_i\E[r_i(A_i+b_i)]=\frac{1}{n^2}\sum_{e\in E(G)}y(e).\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Correcting the three marginals}\label{sec:cube}
+Assume the hypotheses of Theorem~\ref{thm:main} and write \(\rho=d/n\). We first reduce the problem to constructing three coefficients on an eight-cell array. For \(i\ne j\), regularity gives \(\E_j r_i=\rho\). Thus
+\begin{equation}\label{eq:w}
+ w_i=\frac{3r_i}{\rho}-2\in[-2,2],\qquad
+ \E_j w_i=1\ (j\ne i),\qquad
+ \lambda^0=\frac{\rho}{3}\sum_i w_i=\sum_i r_i-2\rho .
+\end{equation}
+The upper bound uses \(\rho\ge3/4\). Since \(\E_i w_i=w_i\), we have \(\E_i\lambda^0=r_i\). If \(\lambda^0\ge0\) everywhere, take \(L_i=1\) and \(\lambda=\lambda^0\) in Theorem~\ref{thm:cert}. Indeed,
+\begin{equation}\label{eq:slack}
+         r_i-\half=\frac{\rho}{3}w_i+
+                        \left(\frac{2\rho}{3}-\half\right)\ge \frac{\rho}{3}w_i .
+\end{equation}
+This includes the case of a single orbit in \(V_i\), since then \(r_j=r_k=\rho\) and \(\lambda^0=r_i\).
+
+\lead{A negative cell.}
+We are left with exactly two orbits in each part. Choose a cell with \(\lambda^0<0\) and label its three coordinates \(0\), irrespective of orbit sizes. Identify each cell with the subset \(S\subseteq[3]\) of coordinates changed to \(1\), so the chosen cell is \(\emp\). Write
+\[
+ p_i=\Pr(O_i\text{ has label }0),\quad
+ t_i=\frac{p_i}{1-p_i},\quad x_i=t_i^{-1}-1,\quad
+ a_i=-w_i(\emp),\quad H=\sum_i a_i>0 .
+\]
+The function \(T(S)=\prod_{i\in S}(-t_i)\) has \(\E_i T=0\) for every \(i\). In fact any function with these zero marginals is a multiple of \(T\), since changing coordinate \(i\) from \(0\) to \(1\) multiplies its value by \(-t_i\). Choose
+\begin{equation}\label{eq:corr}
+         \lambda(S)=\frac{\rho}{3}\left(\sum_i w_i(S)+H T(S)\right).
+\end{equation}
+This sets \(\lambda(\emp)=0\) without changing any marginal.
+
+\lead{Signs of the entries.}
+By \eqref{eq:w}, \(w_i\) ignores coordinate \(i\), and successive averaging gives
+\[
+ w_i(\{j\})=1+t_j(1+a_i),\qquad
+ w_i(\{j,k\})=1-t_jt_k(1+a_i).
+\]
+The bound \(w_i(\{j\})\le2\) implies \(a_i\le x_j\) for \(j\ne i\). Some \(a_i>0\), so at least two \(t\)'s are less than \(1\). Also \(a_i>-a_j-a_k\ge-2-x_j\), giving \(w_i(\{j\})>0\). Finally \(t_jt_k(1+a_i)\le\min(t_j,t_k)<1\). All three \(w\)'s are therefore positive when \(|S|\ge2\). At a singleton,
+\[
+          \frac{3}{\rho}\lambda(\{i\})
+       = -a_i+2+t_i(2+a_j+a_k)-t_iH
+       =(2-a_i)(1+t_i)\ge0 .
+\]
+It remains to find nonnegative \(L_i\) satisfying \eqref{eq:triangle}, \(\E_i L_i=1\), and
+\begin{equation}\label{eq:target}
+                  \sum_i (L_i-1) w_i=HT .
+\end{equation}
+Indeed this makes \(\lambda=(\rho/3)\sum_i L_iw_i\), which is nonnegative on the remaining cells and satisfies \eqref{eq:cap} by \eqref{eq:slack}.
+
+\newpage
+\section{Choosing the local coefficients}
+We construct the \(L_i\) in two cases. The first allows a single coefficient to absorb the correction. In the second we distribute it across all three coefficients.
+
+\lead{Case I. \(\boldsymbol{H\le\max_i a_i}\)}
+Relabel so that \(a_1=\max_i a_i\). Then \(a_1>0\) and \(w_1\) never vanishes by the sign calculation in Section~\ref{sec:cube}. Put
+\[
+             L_1=1+\frac{HT}{w_1},\qquad L_2=L_3=1 .
+\]
+Equation~\eqref{eq:target} holds, and \(\E_1 L_1=1\) since \(w_1\) ignores coordinate \(1\). It suffices to show \(|HT|\le|w_1|\), for then \(0\le L_1\le2\). Both \(H\) and \(t_1H\) are at most \(a_1\). For the second bound this is immediate if \(t_1\le1\), while for \(t_1>1\) we use \(a_2,a_3\le x_1\) to get
+\[
+ t_1 H\le t_1 a_1+2(1-t_1)=a_1+(t_1-1)(a_1-2)\le a_1 .
+\]
+This proves the claim when neither \(2\) nor \(3\) is changed. When just one of them, say \(j\), changes, \(t_j a_1\le 1+t_j(1+a_1)\). When both change, \(t_j\le1/(1+a_1)\) for \(j=2,3\), so \(t_2t_3(1+2a_1)\le1\). Hence \(t_2t_3a_1\le w_1(\{2,3\})\), as required.
+
+\lead{Case II. \(\boldsymbol{H>\max_i a_i}\)}
+Set \(m_i=(a_j+a_k)/2\). We have \(\sum_i m_i=H\) and \(0<m_i\le x_i\), so \(0<t_i<1\). Define \(\Delta_i=(L_i-1)w_i\) by the following table, with indices permuted to match \(S\).
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Cell \(S\)& \((\Delta_i,\Delta_j,\Delta_k)\)\\
+\midrule
+\(\emp\) & \((a_i,a_j,a_k)\)\\
+\(\{i\}\) & \(-t_i(a_i,m_i,m_i)\)\\
+\(\{i,j\}\) & \(t_i t_j(m_j,m_i,m_k)\)\\
+\(\{i,j,k\}\) & \(-t_i t_j t_k(m_i,m_j,m_k)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take \(L_i(\emp)=0\), \(L_i(\{i\})=1+t_i\), and elsewhere \(L_i=1+\Delta_i/w_i\). These direct assignments cover every possible zero denominator. Each row sums to \(HT(S)\). For \(i\notin S\) the table gives \(\Delta_i(S\cup\{i\})=-t_i\Delta_i(S)\). Dividing by the unchanged \(w_i\), or using the direct assignments if \(S=\emp\), gives \(\E_i L_i=1\).
+
+At \(\{i\}\), since \(a_k\le x_i\),
+\[
+ w_j=1+t_i(1+2m_i-a_k)\ge 2t_i(1+m_i),
+ \qquad
+ 0\le\frac{t_i m_i}{w_j}\le\frac{m_i}{2(1+m_i)}\le\frac{1-t_i}{2}.
+\]
+Thus \(L_j,L_k\) lie in \([(1+t_i)/2,1]\) and their sum is at least \(L_i=1+t_i\). The empty cell has all coefficients zero. We check the four remaining cells next.
+
+\newpage
+\section{The last four cells}
+\lead{Two changed coordinates.}
+At \(S=\{i,j\}\), the budget identity along coordinate \(i\) gives \(L_i(S)=1+t_i(1-L_i(\{j\}))\in[1,3/2]\), by the singleton bound. The same bound applies to \(L_j(S)\). For the third coefficient put
+\[
+ B_k=x_i+x_j+x_i x_j-a_k,\qquad
+ w_k(S)=t_it_j B_k,\qquad L_k(S)=1+\frac{m_k}{B_k}.
+\]
+Since \(a_k\le\min(x_i,x_j)\), we have \(B_k\ge\max(x_i,x_j)>0\). Also \(m_k=(a_i+a_j)/2\le(x_j+x_i)/2\le B_k\). All three coefficients are in \([1,2]\), so \eqref{eq:triangle} holds.
+
+\lead{Three changed coordinates.}
+At \([3]\), the table gives \(L_i=1-m_i/D_i\), where \(D_i=(1+x_i)(x_j+x_k+x_jx_k-a_i)\). We isolate the inequality that completes the proof.
+
+\begin{lemma}\label{lem:last}
+Let \(x_i>0\) and \(a_i\in\R\) satisfy \(a_i\le x_j\) whenever \(i\ne j\) and \(m_i=(a_j+a_k)/2>0\) for each \(i\). With \(D_i\) as above, the numbers \(L_i=1-m_i/D_i\) are nonnegative and obey \(L_i\le L_j+L_k\).
+\end{lemma}
+\begin{proof}
+Write \(F=x_1x_2+x_2x_3+x_3x_1+x_1x_2x_3\) and \(P_i=F-x_i a_i\). Then \(D_i=x_j+x_k-a_i+P_i\), and
+\[
+ P_j+P_k-P_i=F-x_j a_j-x_k a_k+x_i a_i\ge0 .
+\]
+Indeed \(a_j\le x_i,\ a_k\le x_j\) and \(-a_i<a_j\le x_k\), so the three possible losses are bounded by the three pair products in \(F\). Define
+\[
+ X_i=x_i+\tfrac12(P_j+P_k-P_i),\qquad z_i=X_i-m_i .
+\]
+Then \(X_i\ge x_i\ge m_i\), so \(z_i\ge0\). Adding \(X_j,X_k\) shows that
+\[
+ D_i=X_j+X_k-a_i\ge\max(X_j,X_k)>0,\qquad
+ D_i-m_i=z_j+z_k ,
+\]
+where the last equality uses \(m_j+m_k=a_i+m_i\). In particular \(L_i=(z_j+z_k)/D_i\ge0\).
+
+After multiplication by \(D_i\), the desired triangle inequality becomes
+\begin{equation}\label{eq:last}
+ z_k\frac{D_j-D_i}{D_j}+z_j\frac{D_k-D_i}{D_k}
+       \le z_iD_i\left(\frac1{D_j}+\frac1{D_k}\right).
+\end{equation}
+Put \(U=\max(0,D_j-D_i)\), \(V=\max(0,D_k-D_i)\). Now \(D_j-D_i=X_i-a_j-(X_j-a_i)\), and both parent quantities \(X_i-a_j,X_j-a_i\) are nonnegative. Thus \(U\le X_i-a_j\) and \(V\le X_i-a_k\), giving \(U+V\le 2z_i\). Since \(U,V\) are ordered as \(D_j,D_k\),
+\[
+ \frac U{D_j}+\frac V{D_k}
+ \le\frac{U+V}{2}\left(\frac1{D_j}+\frac1{D_k}\right)
+ \le z_i\left(\frac1{D_j}+\frac1{D_k}\right).
+\]
+The first inequality follows from \((U-V)(1/D_j-1/D_k)\le0\). Using \(z_j,z_k\le D_i\) on the left of \eqref{eq:last} finishes the proof.
+\end{proof}
+This verifies all requirements of Theorem~\ref{thm:cert}, proving the upper bound in Theorem~\ref{thm:main}.
+
+\newpage
+\section{Sharpness and the role of variable coefficients}
+\lead{The lower bound in Theorem~\ref{thm:main}.}
+We use the parity obstruction for odd cyclic quotients from~\cite{Z} in the case of a quotient of order three. Let \(n\) be even, set \(d=\lceil 3n/4\rceil-1\), and partition \(\Z_{3n}\) by residues modulo three. The set \(F=\{s\in\Z_{3n}:s\equiv1\pmod3\}\) contains \(n/2\) odd and \(n/2\) even elements. Choose \(A\subseteq F\) containing all the odd elements and exactly \(d-n/2\) even ones. This is possible since \(n/2\le d<3n/4\).
+
+Join \(v\) to \(v+s\) for each \(v\in\Z_{3n}\) and \(s\in A\). These edges are counted once because their orientation goes from residue \(i\) to residue \(i+1\) modulo three. Each vertex has \(d\) neighbours in each other part. Translation by three acts transitively on each part.
+
+Colour the vertices by parity. Every triangle has at least one monochromatic edge. A fractional decomposition would have total triangle weight \(3nd/3=nd\). Its weight counted over monochromatic edges would therefore be at least \(nd\). However, there are exactly
+\[
+                3n(d-n/2)<nd
+\]
+such edges, each of weight one under the edge equations. This contradiction proves the lower bound and completes Theorem~\ref{thm:main}. \hfill\(\square\)
+
+\lead{A graph for which unit coefficients fail.}
+In each part \(X,Y,Z\) take a small set of size two and a large set indexed by \(\Z_6\). Include all edges between unlike sizes in different parts and no edges between two small sets. Between large sets, orient the pairs \(X\to Y\to Z\to X\). Exclude differences (head minus tail) congruent to \(0,0,1\), respectively, modulo three. Simultaneous translations on the large sets and independent permutations of the small sets yield two orbits per part. Every pair has density matrix
+\[
+                  R=\begin{pmatrix}0&1\\1&2/3\end{pmatrix},
+          \qquad (p,1-p)=(1/4,3/4),\qquad d=6 .
+\]
+A small vertex lies in \(6\cdot4=24\) triangles. A large vertex lies in \(2\cdot2\cdot4=16\) triangles with a small vertex. Among its four large neighbours in the next part, two give coincident forbidden classes in the third part and two give distinct classes. Indeed coincidence requires their difference from the fixed vertex to equal the negative sum of the other two forbidden differences modulo three, an allowed class since the three forbidden differences sum to one. This adds \(2\cdot4+2\cdot2=12\) triangles. Hence the two sizes cannot be merged by further automorphisms preserving the parts.
+
+Write \(0\) for small and \(1\) for large. All cells with two zeros have \(\lambda=0\) by the marginals. Averaging over the last coordinate gives \(1=(3/4)\lambda(011)\). With \(L_i=1\), the right side of \eqref{eq:cap} there is \(1+1+2/3-3/2=7/6<4/3\). In contrast, the construction of Case II gives the four values \(0,0,4/3,4/9\) in order of increasing number of ones. Thus variable coefficients strictly enlarge the scope of the certificate for this orbit partition.
+
+\newpage
+\section{One transitive part and varying degrees}
+Suppose now that \(G\) is triangle-divisible and \(\Gamma\) acts transitively on \(Z\), with arbitrarily many orbits in \(X,Y\). For a random pair of orbits \(X',Y'\) sampled as in Section~\ref{sec:criterion}, put
+\[
+ u=\frac{d(x)}n\ (x\in X'),\qquad
+ v=\frac{d(y)}n\ (y\in Y'),\qquad
+ r=\frac{e(X',Y')}{|X'||Y'|},\qquad
+ \rho=\frac{e(X,Y)}{n^2}.
+\]
+The \(X'Z,Y'Z\) densities are \(u,v\), respectively. We have \(\E_Y r=u\), \(\E_X r=v\), and \(\E_X u=\E_Y v=\rho\). Consequently \(\lambda=r\) satisfies all three marginals. We label each coefficient by its pair, so \(L_{XZ}\) is averaged over \(Y\).
+
+\begin{proposition}\label{prop:deg}
+Each of the following conditions suffices for a fractional triangle decomposition.
+\begin{enumerate}
+\item[\textup{(i)}] Every edge \(xy\) between \(X\) and \(Y\) satisfies \(d(x)+d(y)\ge3n/2\).
+\item[\textup{(ii)}] We have \(\rho\ge3/4\) and both \(u,v\) lie in \([3/4-h,3/4+h]\) for every orbit pair, where \(h=(\sqrt2-1)/4\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), set all coefficients to one on cells with \(r>0\) and to zero elsewhere. The budgets and triangle inequalities hold. In an occupied cell \eqref{eq:cap} becomes \(r\le r+u+v-3/2\), precisely the degree-sum hypothesis.
+
+For (ii), let \(b=1/4,\ s=u-1/2,\ t=v-1/2\). Both \(s,t\) are in \([b-h,b+h]\) and are strictly positive. Choose
+\[
+      L_{XY}=1,\qquad L_{XZ}=1+\frac{b-t}{s},\qquad
+      L_{YZ}=1+\frac{b-s}{t}.
+\]
+The budget for \(L_{XZ}\) is \(1+(3/4-\rho)/s\le1\), and the budget for \(L_{YZ}\) is \(1+(3/4-\rho)/t\le1\). Moreover
+\[
+ (r-\half)+sL_{XZ}+tL_{YZ}=r-\half+s+t+b-t+b-s=r .
+\]
+It remains to check nonnegativity and the triangle inequalities. If \(s,t\le b\), the two variable coefficients are in \([1,1+h/(b-h)]\subset[1,2]\). If \(s,t\ge b\), both lie in \([1-h/b,1]\subset[1/2,1]\). Each interval gives the required inequalities with the third coefficient one.
+
+In the mixed case exchange \(X,Y\) if necessary to obtain \(s\le b\le t\). Then \(0<1-h/(b-h)\le L_{XZ}\le1\le L_{YZ}\). Their sum exceeds one. Their difference satisfies
+\[
+ L_{YZ}-L_{XZ}=\frac{t-b}{s}+\frac{b-s}{t}
+       \le \frac{h}{b-h}+\frac{h}{b+h}=1 .
+\]
+Indeed the expression decreases with \(s\), and its derivative in \(t\) is \(1/s-(b-s)/t^2>0\) since \(s(b-s)<b^2\le t^2\). The last equality uses \(h=b(\sqrt2-1)\). Apply Theorem~\ref{thm:cert}.
+\end{proof}
+
+\newpage
+\section{Examples and limitations}
+\lead{Separating the two degree hypotheses.}
+Take \(n=32\). In each of \(X,Y\), take two copies of \(\Z_{16}\) labelled \(0,1\), and let \(Z=\Z_{32}\). Between the copies labelled \(i,j\) in \(X,Y\), include an edge when the difference \(y-x\) modulo \(16\) lies in \(\{0,\ldots,c_{ij}-1\}\), where
+\[
+                     (c_{ij})=\begin{pmatrix}10&12\\12&14\end{pmatrix}.
+\]
+For \(w\) in copy \(i\) on either side, join \(w\) to \(z\in Z\) if \(z-w\) modulo \(16\) belongs to \(\{0,\ldots,b_i-1\}\), where \(b_0=11,\ b_1=13\). Simultaneous translation by one preserves all edges and is transitive on \(Z\).
+
+The row and column sums are \(22,26\), equal to \(2b_0,2b_1\), respectively. Every \(z\in Z\) has \(11+13=24\) neighbours in each other part. The graph is triangle-divisible with \(\rho=24/32\), and \(u,v\in\{22/32,26/32\}\). Thus Proposition~\ref{prop:deg}(ii) applies, although an edge between the two copies labelled zero has degree sum \(44<48\). In particular the minimum partite degree is less than \(3n/4\).
+
+\lead{Why the average alone fails.}
+There are triangle-divisible graphs with a transitive part and \(\rho\) arbitrarily close to one in which some edges lie in no triangle. For an integer \(k\ge2\) set \(n=2k^2\). In each of \(X,Y\) use a small set \(\Z_{2k}\) and a large set \(\Z_{2k(k-1)}\), and let \(Z=\Z_n\). Define the edges as follows.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Between \(X,Y\), join every large-large pair. For any other pair require equal parity.
+\item For a small vertex of \(X\), join the vertices of \(Z\) of the same parity. For a small vertex of \(Y\), join those of the opposite parity.
+\item For a large vertex in either part, join all vertices of \(Z\) except those with the same residue modulo \(2k\).
+\end{itemize}
+Simultaneous translation preserves these rules and acts transitively on \(Z\). The common degrees of a small vertex, a large vertex and a vertex in \(Z\) are respectively
+\[
+      k^2,\qquad 2k(k-1)+k=n-k,\qquad
+      k+2k(k-1)-(k-1)=n-2k+1 .
+\]
+Indeed a large vertex misses \(k\) vertices of \(Z\), and a vertex of \(Z\) misses \(k-1\) large vertices in each of \(X,Y\). Thus \(\rho=(n-2k+1)/n\to1\). The \(2k^2\) small-small edges have disjoint endpoint neighbourhoods in \(Z\), precluding any fractional decomposition.
+
+\lead{Limits of the certificate.}
+Even at a fixed orbit partition the sufficient condition need not be necessary. Take two disjoint triangles meeting each part once and interchange them simultaneously. There is one orbit per part and \(r_i=1/2\) for every \(i\). The marginals force \(\lambda=1/2\), but the capacity is zero. The two triangles themselves decompose the graph.
+
+\newpage
+\section{Verification and further questions}
+The proof is independent of computation. The accompanying Python script \texttt{verify\_orbits.py} checks the formulas with exact rational and integer arithmetic. It uses only the standard library and runs with \texttt{python verify\_orbits.py} with assertions enabled.
+
+\lead{Rational grid.}
+Independently choose three zero-label probabilities in \(\{1/8,1/4,1/3,1/2\}\) and one common \(\rho\in\{3/4,4/5,9/10,1\}\). For a pair with probabilities \(p,q\), its density matrix with all weighted row and column means equal to \(\rho\) has the form
+\[
+ R=\begin{pmatrix}
+ A & (\rho-qA)/(1-q)\\[2pt]
+ (\rho-pA)/(1-p) & [\rho(1-p-q)+pqA]/[(1-p)(1-q)]
+ \end{pmatrix}.
+\]
+Imposing \(0\le R_{ij}\le1\) gives a closed interval for \(A\). For each of the three pairs independently, take the lower endpoint, the point one fifth of the way across, or the upper endpoint. The script relabels a minimum cell as the origin and checks all marginals, budgets, signs, capacities and triangle inequalities.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & No correction & Case I & Case II\\
+\midrule
+Parameter tuples & \(5\,755\) & \(714\) & \(443\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \(6\,912\) tuples include repetitions at degenerate intervals. These tests concern density arrays. They do not enumerate graphs. A separate check constructs the \(24\)-vertex example and counts all incident triangles.
+
+\lead{Polynomial check of Lemma~\ref{lem:last}.}
+Order \(a_1\ge a_2\ge a_3\). Write \((a_1,a_2,a_3)=(a+b+c,b+c,b-c)\) and \((x_1,x_2,x_3)=(b+c+\ell,a+b+c+m,a+b+c+n')\). The six parameters are nonnegative since \(a=a_1-a_2\), \(b=m_1>0\), \(c=(a_2-a_3)/2\), and the last three parameters are slacks. Expanding \(2D_1D_2D_3(L_j+L_k-L_i)\) for \(i=1,2,3\) yields respectively \(3\,361,\ 3\,364,\ 3\,363\) positive monomials after collection, with no negative coefficients.
+
+\lead{Open direction.}
+For three orbits in each part the zero-marginal space already has dimension eight. Indeed, the values on the first two labels in each coordinate determine the rest by zero averaging, and products of two independent centred functions per coordinate give eight independent arrays. It remains to find a correction and compatible coefficients in this larger space, even under partite regularity.
+
+\small
+\noindent\textbf{Acknowledgement.} The author thanks Hengzhi He for suggesting the extension beyond Cayley graphs. AI tools assisted with the derivations, checks and preparation of this draft.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{A} J. Allsop, C. Bowtell, T. Lesgourgues and K. Petrova.
+\emph{Improved bounds on completion of partial Latin squares}. \arx{2609.37877}, Theorem 1.3.
+\bibitem{B} B. Barber, D. K\"uhn, A. Lo, D. Osthus and A. Taylor.
+\emph{Clique decompositions of multipartite graphs and completion of Latin squares}. \arx{1603.01043v2}, Corollary 1.6.
+\bibitem{H} H. He and G. Cheng.
+\emph{Fractional triangle decompositions at partite minimum degree \(4n/5\)}. \arx{2609.31758}.
+\bibitem{Z} X. Zhu.
+\emph{A sharp density threshold for maximum cuts in Cayley graphs over odd cyclic quotients}.
+\href{https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts}{Working paper and repository}.
+\end{thebibliography}
+
+\end{document}
