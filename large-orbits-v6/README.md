@@ -1,6 +1,6 @@
 # 平衡三部图的分数三角形分解 · 研究总览 v6
 
-**Xiangpeng Zhu** · [English introduction](Introduction.en.md) · [验证指南](Checks.zh.md)
+**Xiangpeng Zhu** · [英文全文 PDF（19 页）](Large-Orbits-v6.pdf) · [LaTeX 源码](Large-Orbits-v6.tex) · [验证指南](Checks.zh.md)
 
 **目标（尚未证明）**　每部 $n$ 个顶点，每个顶点向另两部各有相同数目的邻居且至少为 $3n/4$。固定保持各部的群和每部一个指定大轨道 $C_i$。若 $q=\min_i |C_i|/n\ge2/3$，能否总构造[一般轨道证书](Proof.zh.md)，从而得到分数三角形分解？
 

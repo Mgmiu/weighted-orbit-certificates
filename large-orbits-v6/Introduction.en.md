@@ -3,6 +3,8 @@
 **Xiangpeng Zhu** · Abstract and introduction · Working draft v6  
 AI assisted with the derivations, writing and computational checks. This draft has not undergone independent expert review or peer review.
 
+[Full English manuscript (PDF, 19 pages)](Large-Orbits-v6.pdf) · [LaTeX source](Large-Orbits-v6.tex) · [Verification output](expected.txt)
+
 ## Abstract
 
 We study fractional triangle decompositions of balanced tripartite graphs whose vertices have equal degrees into the two opposite parts, each at least three quarters of the part size. Fix a part-preserving group of automorphisms and one distinguished orbit in each part. We determine the sharp threshold for a linear orbit certificate that assigns zero mass to every triple of undistinguished orbits. The threshold is $1-p_*\approx0.6983041264$, where $1-5p_*+8p_*^2-8p_*^3=0$. At the smaller orbit proportion $2/3$ we obtain sufficient conditions under additional hypotheses. A regular example on 384 vertices per part rules out an entire two-parameter formula even when its coefficients may depend on the graph. For a family with arbitrarily many disjoint missing diagonal blocks, we give a different formula and determine its exact interval of uniform coefficients, $[9/8,27/7]$. The five starting criteria extend in two directions. The sharp interval persists for every common diagonal density in $[0,1]$, and a smaller sufficient interval survives when orbit sizes vary among the parts. We obtain three sharp formula bounds (the multiplier $3/8$, the density cutoff $1/14$, and the two-sided interval), as well as obstructions to zero mass, graph-independent parameters and graph-dependent parameters in the specified two-term rule. All sharpness and impossibility assertions concern orbit certificates with stated constraints. None gives a counterexample to fractional decomposability. The proofs include finite rational polynomial certificates. The unrestricted $2/3$ question remains open in this work.
@@ -90,3 +92,13 @@ Z removes $1-q\le p_*$. X removes all cases in which every small-to-distinguishe
 The 27-cell example with orbit sizes $16,112,256$ illustrates why this distinction matters. The old two-parameter rule fails on that graph, yet M$_0$ supplies a certificate. A different test for U has a missing label in one part. At $c=9/8$ one triangle inequality in our construction fails by $3/80$. This calculation only excludes that particular assignment of coefficients. It leaves the general certificate question and the unrestricted three-quarters degree problem unresolved.
 
 [Proof chapters and verification guide](README.md) · [Run log](expected.txt)
+
+## Reproducing the results and building the paper
+
+Run `python -B verify.py` from the extracted v6 directory using Python 3.9 or later. Keep assertions enabled. Compare the output with [expected.txt](expected.txt). The checks cover the specified calculations. They do not verify the entire mathematical argument.
+
+To typeset the manuscript, copy `Large-Orbits-v6.tex` into a separate directory and run the following command twice there to resolve cross-references. This keeps the distributed PDF and its checksum intact.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error Large-Orbits-v6.tex
+```

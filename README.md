@@ -2,15 +2,17 @@
 
 **Xiangpeng Zhu** · Working paper
 
-[Read the paper (PDF)](Weighted-Orbit-Certificates.pdf) · [LaTeX source](weighted-orbits.tex) · [Verification script](verify_orbits.py)
+[Full English paper · v6 (19 pages)](large-orbits-v6/Large-Orbits-v6.pdf) · [LaTeX source · v6](large-orbits-v6/Large-Orbits-v6.tex) · [Download v6 (ZIP)](large-orbits-v6.zip)
+
+[Original two-orbit paper (PDF)](Weighted-Orbit-Certificates.pdf) · [LaTeX source](weighted-orbits.tex) · [Verification script](verify_orbits.py)
 
 ## Large-orbit extension · v6
 
-[Xiangpeng Zhu · English abstract and introduction](large-orbits-v6/Introduction.en.md) · [中文总览与七册证明](large-orbits-v6/README.md) · [Verification guide](large-orbits-v6/Checks.zh.md) · [Download v6 (ZIP)](large-orbits-v6.zip)
+[English abstract and introduction](large-orbits-v6/Introduction.en.md) · [中文总览与七册证明](large-orbits-v6/README.md) · [Verification guide](large-orbits-v6/Checks.zh.md)
 
 The new working draft studies a fixed orbit partition with one distinguished orbit per part. It gives a sharp threshold for the zero-mass certificate and sufficient conditions at $q \ge 2/3$ for several structured families. The unrestricted case remains unresolved. The extension includes computer-assisted proofs and has not undergone independent expert review or peer review.
 
-Extract the ZIP and run `python -B verify.py` from the extracted directory with Python 3.9 or later. The script uses the standard library and checks the file manifest before running the calculations. The PDF above and the instructions below refer to the original two-orbit paper.
+Extract the ZIP and run `python -B verify.py` from the extracted directory with Python 3.9 or later. The script uses the standard library and checks the file manifest before running the calculations. The sections below describe the original two-orbit paper.
 
 ## Main result of the original paper
 
