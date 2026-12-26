@@ -6,7 +6,7 @@
 \definecolor{accent}{HTML}{086B69}
 \definecolor{quiet}{HTML}{506577}
 \usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
- pdfauthor={Xiangpeng Zhu},pdftitle={Large Orbits and Fractional Triangle Decompositions}]{hyperref}
+ pdfauthor={Xiangpeng Zhu},pdftitle={Large Orbits and Fractional Triangle Decompositions of Balanced Tripartite Graphs}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\color{quiet}\sffamily\small Xiangpeng Zhu}
 \fancyhead[R]{\color{quiet}\sffamily\small Large orbits and fractional triangle decompositions}
@@ -54,7 +54,7 @@ Balanced Tripartite Graphs\par}
 \vspace{9pt}
 
 \noindent\textbf{Abstract.}
-Suppose every vertex of a balanced tripartite graph has equal degrees into the two other parts, each at least three quarters of the part size. Fix a part-preserving group and distinguish one vertex orbit in each part. We ask how large these three orbits must be to guarantee a fractional triangle decomposition. For a linear certificate assigning zero mass to triples of small orbits, the exact threshold is $1-p_*\approx0.6983041264$, where $1-5p_*+8p_*^2-8p_*^3=0$. We give sufficient conditions at $2/3$ and exhibit a regular graph on which a two-parameter mass formula fails for every choice of its parameters. For a family with a common diagonal density, a different formula has the exact uniform coefficient interval $[9/8,27/7]$, independent of that density. A smaller sufficient interval applies to unequal orbit profiles. Several proofs use finite calculations with rational polynomials. The sharpness results concern specified certificates. The unrestricted $2/3$ question remains unresolved here.
+Suppose every vertex of a balanced tripartite graph has equal degrees into the two other parts, each at least three quarters of the part size. Fix a part-preserving group and distinguish one vertex orbit in each part. We ask how large these three orbits must be to guarantee a fractional triangle decomposition. For a linear certificate assigning zero mass to triples of small orbits, the exact threshold is $1-p_*\approx0.6983041264$, where $1-5p_*+8p_*^2-8p_*^3=0$. We give sufficient conditions at orbit proportion $2/3$ and exhibit a regular graph on which a two-parameter mass formula fails for every choice of its parameters. For a family with a common diagonal density, a different formula has the exact uniform coefficient interval $[9/8,27/7]$, independent of that density. A smaller sufficient interval applies to unequal orbit profiles. Several proofs use finite calculations with rational polynomials. The sharpness results concern specified certificates. Whether proportion $2/3$ alone suffices under the standing degree assumptions remains open here.
 
 \section{Introduction}
 A fractional triangle decomposition assigns nonnegative weights to triangles so that the weights on each edge sum to one. Summing over the edges from a vertex into either opposite part counts the same triangle weight. Thus the two degrees must agree. We call this condition \emph{triangle-divisibility} and denote the common degree at $v$ by $d(v)$.
@@ -68,7 +68,9 @@ The group and the distinguished orbits are part of the input.
 
 \lead{Question.} Does $q\ge2/3$ always suffice for the orbit certificate of Section~\ref{criterion}? Such a certificate would imply a fractional triangle decomposition.
 
-The motivation comes from fractional decomposition thresholds and their relation to completing partial Latin squares \cite{barber}. An earlier paper \cite{orbit} treated regular graphs with at most two orbits per part. Here the number of small orbits is unrestricted. The central issue is how much mass must be assigned to triples of small orbits before one fills the remaining cells.
+The motivation comes from fractional decomposition thresholds and their relation to completing partial Latin squares \cite{barber}. The central issue is how much mass to assign to triples of small orbits before filling the remaining cells.
+
+\lead{Relation to the two-orbit theorem.} The earlier theorem \cite[Theorem 1]{orbit} assumes a common degree and at most two orbits per part, with no restriction on their relative sizes. It covers two equal orbits per part, where $q=1/2$ for the given action. Our large-orbit criteria allow arbitrarily many small orbits, and Theorems Z and X allow the degree to vary between vertices. The two results therefore cover complementary ranges of the input parameters.
 
 \newpage
 \subhead{Results and organization}
@@ -753,7 +755,7 @@ U & \file{unequal_bounds.py} & 869,878 & 24\\
 \end{center}
 
 \subsection{Reproduction}
-Download the \href{https://github.com/Mgmiu/weighted-orbit-certificates/tree/main/large-orbits-v6}{v6 supplement} or extract the accompanying ZIP. From that directory run
+Download and extract the \href{https://github.com/Mgmiu/weighted-orbit-certificates/raw/main/large-orbits-v6.zip}{v6 verification package}. From the extracted directory run
 \begin{center}\file{python -B verify.py}\end{center}
 with Python 3.9 or later, assertions enabled and no third-party libraries. The reference run used CPython 3.15. The driver checks \file{SHA256SUMS.txt} before invoking the calculations. Compare the output with \file{expected.txt}. A digest checks agreement of files. It does not check the mathematical reduction.
 
